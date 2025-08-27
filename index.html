@@ -1,1 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curled Creations</title>
+    <!-- Carica i file di stile di Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Importa i nuovi font da Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        /* Imposta il font Inter per tutta la pagina per una migliore leggibilità */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Applica il font corsivo per i link di navigazione e il titolo del brand */
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Applica il nuovo font Montserrat per il nome del brand */
+        .font-brand {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Applica il font corsivo per il titolo principale */
+        .font-hero {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Palette di colori originale */
+        .bg-soft-pink {
+            background-color: #F0D9E0;
+        }
+        .bg-light-cream {
+            background-color: #F9F8F0;
+        }
+        .text-apricot {
+            color: #FDB993;
+        }
+        .bg-apricot {
+            background-color: #FDB993;
+        }
+        .text-dark-brown {
+            color: #5C3D2E;
+        }
+        /* Stili per il logo modernizzato */
+        .logo-color-1 {
+            fill: #5C3D2E; /* Colore scuro per la borsa e l'uncinetto */
+            stroke: #FDB993; /* Colore albicocca per il filo */
+        }
+        .logo-color-2 {
+            fill: #FDB993; /* Colore albicocca per il testo */
+            stroke: #5C3D2E;
+        }
+        /* Posizionamento relativo per il contenitore del logo */
+        .logo-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Spazio tra l'icona e il testo */
+        }
+        /* Posizionamento assoluto per il filo decorativo, dietro il testo */
+        .thread-svg {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Mette il filo dietro il testo */
+        }
+        
+        .loading-animation {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #FDB993;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-soft-pink text-dark-brown">
+
+    <!-- Intestazione e Navigazione -->
+    <header class="bg-light-cream shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Contenitore del logo con posizionamento relativo -->
+            <a href="#hero" class="logo-container text-apricot">
+                <!-- SVG della borsa e dell'uncinetto -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="w-12 h-12">
+                    <title>Curled Creations Logo</title>
+                    <!-- Corpo della borsa, con contorno rosa -->
+                    <path d="M120,200 C100,200 80,220 80,240 L80,350 C80,370 100,390 120,390 L380,390 C400,390 420,370 420,350 L420,240 C420,220 400,200 380,200 Z" stroke="#F0D9E0" stroke-width="15" fill="none" />
+                    
+                    <!-- Linee per simulare la trama dell'uncinetto -->
+                    <path d="M120,270 L380,270" stroke="#F0D9E0" stroke-width="8" stroke-linecap="round" fill="none" />
+                    <path d="M120,320 L380,320" stroke="#F0D9E0" stroke-width="8" stroke-linecap="round" fill="none" />
+
+                    <!-- Manici della borsa, ora color albicocca -->
+                    <path d="M180,200 C180,120 220,100 250,100 C280,100 320,120 320,200" stroke="#FDB993" stroke-width="15" fill="none" />
+                    
+                    <!-- Uncinetto -->
+                    <path d="M420,180 L480,120 C490,110 490,90 480,80 L420,20 Z" stroke="#E0BBE4" stroke-width="15" fill="#E0BBE4" />
+                    
+                    <!-- Filo avvolto -->
+                    <path d="M480,120 C400,150 350,200 300,200 250,200 200,250 150,250 C100,250 50,200 10,200" stroke="#E0BBE4" stroke-width="15" fill="none" />
+                </svg>
+                
+                <!-- Testo del brand, ora in corsivo -->
+                <span class="text-3xl font-bold font-cursive text-apricot">Curled Creations</span>
+
+                <!-- SVG del filo che si avvolge dietro il testo -->
+                <svg class="thread-svg" viewBox="0 0 200 20" preserveAspectRatio="none">
+                    <!-- Tracciato più sinuoso ed esteso -->
+                    <path d="M0,10 C15,18 30,2 45,10 C60,18 75,2 90,10 C105,18 120,2 135,10 C150,18 165,2 180,10 C195,18 210,2 240,10" 
+                          stroke="#E0BBE4" stroke-width="2" fill="none" stroke-linecap="round" />
+                </svg>
+            </a>
+            <!-- Navigazione Desktop -->
+            <nav class="hidden md:flex space-x-6">
+                <!-- Ordina i link per riflettere la nuova struttura della pagina -->
+                <a href="#about" class="text-dark-brown hover:text-apricot transition duration-300 font-cursive text-xl">Chi Siamo</a>
+                <a href="#gallery" class="text-dark-brown hover:text-apricot transition duration-300 font-cursive text-xl">Galleria</a>
+                <a href="#contact" class="text-dark-brown hover:text-apricot transition duration-300 font-cursive text-xl">Contatti</a>
+            </nav>
+            <!-- Pulsante Menu Mobile (per il futuro) -->
+            <button class="md:hidden text-dark-brown hover:text-apricot transition duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sezione Eroe (Introduzione) -->
+    <section id="hero" class="text-center py-20 px-4 mb-16">
+        <div class="container mx-auto">
+            <h1 class="text-6xl md:text-7xl font-extrabold font-hero text-apricot mb-4 animate-fade-in">Borse fatte a mano con passione</h1>
+            <p class="text-lg text-dark-brown mb-8 max-w-2xl mx-auto">
+                Se hai un'ispirazione, la trasformeremo in realtà, anche se è un'idea completamente originale.
+            </p>
+            <a href="#about" class="bg-apricot text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                Scopri la Nostra Storia
+            </a>
+        </div>
+    </section>
+
+    <!-- Sezione Chi Siamo -->
+    <section id="about" class="bg-light-cream py-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-4xl font-bold text-center text-apricot mb-8 font-cursive">Chi Siamo</h2>
+            <div class="md:flex md:items-center md:space-x-8">
+                <div class="md:w-1/2 mb-6 md:mb-0">
+                    <img src="https://placehold.co/800x600/FDB993/1F2937?text=Artigiano+al+lavoro" alt="Artigiano al lavoro su una borsa" class="rounded-2xl shadow-lg transform transition duration-300 hover:scale-105">
+                </div>
+                <div class="md:w-1/2 text-center">
+                    <p class="text-lg text-dark-brown leading-relaxed mb-4 italic">
+                        Curled Creations nasce dalla passione per l'artigianato. Ogni borsa è un pezzo unico e non replicabile, realizzato con cura e dedizione. Utilizziamo filati autentici e sfumature di colore uniche per creare accessori che raccontano una storia.
+                    </p>
+                    <p class="text-lg text-dark-brown leading-relaxed italic">
+                        Offriamo modelli predefiniti, ma la nostra vera forza è la personalizzazione. Se hai un'ispirazione, noi la trasformiamo in realtà. Ogni borsa ha un valore inestimabile per il tempo e i materiali impiegati. Spediamo i nostri capolavori tramite Vinted o, se preferisci, li consegniamo di persona. Come ringraziamento, con ogni acquisto riceverai un piccolo regalo in omaggio. Ti assicuriamo che il tempo di attesa sarà ripagato.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sezione Galleria -->
+    <section id="gallery" class="py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-apricot mb-8 font-cursive">La Nostra Galleria</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <!-- Segnaposto per le immagini delle borse -->
+                <div class="relative bg-light-cream rounded-2xl overflow-hidden shadow-lg group transform transition duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/FDB993/FFFFFF?text=Borsa+1" alt="Borsa fatta a mano 1" class="w-full h-auto object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Borsa Classica</h3>
+                        <p class="text-dark-brown text-sm">Realizzata con filato di cotone naturale.</p>
+                    </div>
+                </div>
+                <div class="relative bg-light-cream rounded-2xl overflow-hidden shadow-lg group transform transition duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/FDB993/FFFFFF?text=Borsa+2" alt="Borsa fatta a mano 2" class="w-full h-auto object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Borsa da Spiaggia</h3>
+                        <p class="text-dark-brown text-sm">Perfetta per le tue giornate al mare.</p>
+                    </div>
+                </div>
+                <div class="relative bg-light-cream rounded-2xl overflow-hidden shadow-lg group transform transition duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/FDB993/FFFFFF?text=Borsa+3" alt="Borsa fatta a mano 3" class="w-full h-auto object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Borsa Elegante</h3>
+                        <p class="text-dark-brown text-sm">Dettagli unici per uno stile sofisticato.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione AI per Idee per Borse -->
+            <div class="mt-16 bg-light-cream p-8 rounded-2xl shadow-lg">
+                <h3 class="text-2xl font-bold text-center text-apricot mb-6">Cerchi Ispirazione?</h3>
+                <p class="text-center text-dark-brown mb-4">Inserisci il tipo di borsa che sogni e l'intelligenza artificiale ti suggerirà delle idee creative ✨.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <input id="ideaInput" type="text" placeholder="Es. Borsa da sera, zaino, tote bag" class="w-full sm:w-2/3 p-4 rounded-lg border border-pink-200 focus:border-apricot focus:ring-2 focus:ring-apricot transition duration-300 text-dark-brown">
+                    <button id="generateIdeaBtn" class="w-full sm:w-1/3 bg-apricot text-white font-semibold py-4 rounded-full shadow-lg hover:bg-pink-700 transition duration-300 transform hover:scale-105 flex items-center justify-center gap-2">
+                        Genera Idee
+                        <span id="ideaLoading" class="loading-animation hidden"></span>
+                    </button>
+                </div>
+                <div id="ideaOutput" class="mt-6 p-4 bg-soft-pink rounded-lg text-dark-brown hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezione Contatti -->
+    <section id="contact" class="bg-light-cream py-16 px-4">
+        <div class="container mx-auto max-w-2xl text-center">
+            <h2 class="text-4xl font-bold text-apricot mb-8 font-cursive">Contattaci</h2>
+            <p class="text-dark-brown mb-6">Per ordini personalizzati o qualsiasi domanda, non esitare a contattarci.</p>
+            
+            <!-- Modulo di contatto (segnaposto) -->
+            <form id="contactForm" class="space-y-6">
+                <input type="text" placeholder="Nome" class="w-full p-4 rounded-lg border border-pink-200 focus:border-apricot focus:ring-2 focus:ring-apricot transition duration-300">
+                <input type="email" placeholder="Email" class="w-full p-4 rounded-lg border border-pink-200 focus:border-apricot focus:ring-2 focus:ring-apricot transition duration-300">
+                <textarea id="descriptionInput" placeholder="Descrivi brevemente la tua borsa ideale..." rows="5" class="w-full p-4 rounded-lg border border-pink-200 focus:border-apricot focus:ring-2 focus:ring-apricot transition duration-300"></textarea>
+                <button type="submit" class="w-full bg-apricot text-white font-semibold py-4 rounded-full shadow-lg hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                    Invia Messaggio
+                </button>
+            </form>
+
+            <!-- Sezione AI per Descrizioni -->
+            <div class="mt-8 bg-soft-pink p-8 rounded-2xl shadow-lg">
+                <h3 class="text-2xl font-bold text-apricot mb-6">Non sai come descriverla?</h3>
+                <p class="text-dark-brown mb-4">Lascia che l'AI scriva per te una descrizione affascinante per la tua borsa personalizzata ✨.</p>
+                <div class="flex justify-center mb-4">
+                    <button id="generateDescriptionBtn" class="w-full bg-apricot text-white font-semibold py-4 rounded-full shadow-lg hover:bg-pink-700 transition duration-300 transform hover:scale-105 flex items-center justify-center gap-2">
+                        Genera Descrizione
+                        <span id="descriptionLoading" class="loading-animation hidden"></span>
+                    </button>
+                </div>
+                <div id="descriptionOutput" class="mt-6 p-4 bg-light-cream rounded-lg text-dark-brown hidden text-left"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-soft-pink text-center py-6 px-4 mt-12">
+        <p class="text-dark-brown">&copy; 2024 Curled Creations. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ideaInput = document.getElementById('ideaInput');
+            const generateIdeaBtn = document.getElementById('generateIdeaBtn');
+            const ideaLoading = document.getElementById('ideaLoading');
+            const ideaOutput = document.getElementById('ideaOutput');
+
+            const descriptionInput = document.getElementById('descriptionInput');
+            const generateDescriptionBtn = document.getElementById('generateDescriptionBtn');
+            const descriptionLoading = document.getElementById('descriptionLoading');
+            const descriptionOutput = document.getElementById('descriptionOutput');
+
+            // Funzione generica per chiamare le API di Gemini
+            const callGeminiAPI = async (prompt, model, isStreaming = false) => {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+                const apiKey = ""; // La chiave API sarà fornita dall'ambiente
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                };
+
+                // Aggiungiamo un'istruzione di sistema per un comportamento più controllato
+                if (model === 'gemini-2.5-flash-preview-05-20') {
+                    payload.systemInstruction = {
+                        parts: [{ text: "Sei un esperto di borse e lavori a uncinetto. Genera idee e descrizioni creative per borse fatte a mano, utilizzando un tono amichevole e appassionato." }]
+                    };
+                }
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(`Errore API: ${response.status} - ${JSON.stringify(errorData)}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) {
+                        throw new Error('Risposta API non valida o vuota.');
+                    }
+                    return text;
+
+                } catch (error) {
+                    console.error("Errore nella chiamata API:", error);
+                    return `Si è verificato un errore: ${error.message}`;
+                }
+            };
+
+            // Funzione per generare idee per borse
+            generateIdeaBtn.addEventListener('click', async () => {
+                const userIdea = ideaInput.value.trim();
+                if (userIdea === "") {
+                    ideaOutput.textContent = "Per favore, inserisci un'idea per la borsa.";
+                    ideaOutput.classList.remove('hidden');
+                    return;
+                }
+
+                // Nascondi l'output precedente e mostra il caricamento
+                ideaOutput.classList.add('hidden');
+                ideaLoading.classList.remove('hidden');
+                generateIdeaBtn.disabled = true;
+
+                const prompt = `Suggerisci delle idee creative per una borsa all'uncinetto basate sul seguente concetto: "${userIdea}". Fornisci una lista di 3-4 idee, includendo suggerimenti su stile, materiali e possibili decorazioni. Usa un tono amichevole e creativo.`;
+                const generatedIdeas = await callGeminiAPI(prompt, 'gemini-2.5-flash-preview-05-20');
+
+                // Nascondi il caricamento e mostra l'output
+                ideaLoading.classList.add('hidden');
+                generateIdeaBtn.disabled = false;
+                ideaOutput.textContent = generatedIdeas;
+                ideaOutput.classList.remove('hidden');
+            });
+
+            // Funzione per generare descrizioni di borse
+            generateDescriptionBtn.addEventListener('click', async () => {
+                const userDescription = descriptionInput.value.trim();
+                if (userDescription === "") {
+                    descriptionOutput.textContent = "Per favor, scrivi una breve descrizione della tua borsa ideale.";
+                    descriptionOutput.classList.remove('hidden');
+                    return;
+                }
+
+                // Nascondi l'output precedente e mostra il caricamento
+                descriptionOutput.classList.add('hidden');
+                descriptionLoading.classList.remove('hidden');
+                generateDescriptionBtn.disabled = true;
+
+                const prompt = `Espandi la seguente breve descrizione di una borsa personalizzata in una descrizione di prodotto affascinante per un e-commerce, evidenziandone unicità e dettagli artigianali. Breve descrizione: "${userDescription}".`;
+                const generatedDescription = await callGeminiAPI(prompt, 'gemini-2.5-flash-preview-05-20');
+
+                // Nascondi il caricamento e mostra l'output
+                descriptionLoading.classList.add('hidden');
+                generateDescriptionBtn.disabled = false;
+                descriptionOutput.textContent = generatedDescription;
+                descriptionOutput.classList.remove('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
 
